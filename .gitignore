@@ -1,0 +1,14 @@
+# зависимости
+node_modules/
+
+# сборка
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+
+# окружение и логи
+.env.local
+*.log
