@@ -7,30 +7,30 @@ setTimeout(() => {
   hiMessage.textContent = 'Добро пожаловать'
 }, 3000)
 
-let timer = 10;
-let intervalId = null;
+let timer = 10
+let intervalId = null
 
 startBtn.addEventListener('click', () => {
-    if (intervalId !== null) {
-      return
-    }
+  if (intervalId !== null) {
+    return
+  }
+  if (timer === 0) {
+    timer = 10
+    countdownEl.textContent = timer
+  }
+  intervalId = setInterval(() => {
+    timer--
+    countdownEl.textContent = timer
     if (timer === 0) {
-      timer = 10
-      countdownEl.textContent = timer
+      countdownEl.textContent = 'Время вышло!'
+      clearInterval(intervalId)
+      intervalId = null
     }
-    intervalId = setInterval(() => {
-      timer--
-      countdownEl.textContent = timer
-      if (timer === 0) {
-        countdownEl.textContent = 'Время вышло!'
-        clearInterval(intervalId)
-        intervalId = null
-      }
-    }, 1000)
+  }, 1000)
 
-  })
+})
 
-  stopBtn.addEventListener('click', () => {
-    clearInterval(intervalId)
-    intervalId = null
-  })
+stopBtn.addEventListener('click', () => {
+  clearInterval(intervalId)
+  intervalId = null
+})
